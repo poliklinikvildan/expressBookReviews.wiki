@@ -38,8 +38,9 @@ const books = require('./booksdb');
 The booksdb.js file, which contains an array of book objects, is imported. This file serves as the database for book-related information in the project.
 
 ### Task 1: Get the Book List:
-javascript
-Copy code
+
+
+**javascript code**
 app.get('/api/books', (req, res) => {
   // Code to exclude the review property from the response
   // and return the list of books without the review
@@ -47,80 +48,70 @@ app.get('/api/books', (req, res) => {
 This endpoint handles the request to get the list of available books in the shop. It excludes the review property from each book object and returns the list of books without the review.
 
 ### Task 2: Get Books Based on ISBN:
-javascript
-Copy code
+**javascript code**
 app.get('/api/books/:isbn', (req, res) => {
   // Code to retrieve a specific book based on ISBN
 });
 This endpoint handles the request to get a book based on its ISBN. It retrieves the book from the database by matching the ISBN parameter and returns the book if found, or an error message if not found.
 
 ### Task 3: Get All Books by Author:
-javascript
-Copy code
+**javascript code**
 app.get('/api/books/author/:author', (req, res) => {
   // Code to retrieve all books written by a specific author
 });
 This endpoint handles the request to get all books written by a specific author. It retrieves the books from the database by matching the author parameter (case-insensitive) and returns the list of books or an error message if no books are found.
 
 ### Task 4: Get All Books Based on Title:
-javascript
-Copy code
+**javascript code**
 app.get('/api/books/title/:title', (req, res) => {
   // Code to retrieve all books with a specific title
 });
 This endpoint handles the request to get all books with a specific title. It retrieves the books from the database by matching the title parameter (case-insensitive) and returns the list of books or an error message if no books are found.
 
 ### Task 5: Get Book Review:
-javascript
-Copy code
+**javascript code**
 app.get('/api/books/:isbn/review', (req, res) => {
   // Code to retrieve the review of a specific book based on ISBN
 });
 This endpoint handles the request to get the review of a specific book based on its ISBN. It retrieves the book from the database by matching the ISBN parameter and returns the review if found, or an error message if not found.
 
 ### Task 6: Register New User:
-javascript
-Copy code
+**javascript code**
 app.post("/api/users/register", (req, res) => {
   // Code to register a new user
 });
 This endpoint handles the request to register a new user. It expects the email and password in the request body and saves the user information. In the example provided, it logs the user details to the console and sends a success message as the response.
 
 ### Task 7: User Login:
-javascript
-Copy code
+**javascript code**
 app.get("/api/users/login", (req, res) => {
   // Code to perform user login
 });
 This endpoint handles the request for user login. It expects the email and password in the request body, checks the provided credentials against the registered users' information, and sends a success message or an error message as the response.
 
 ### Task 8: Add or Modify Book Review:
-javascript
-Copy code
+**javascript code**
 app.post('/api/books/:isbn/review', (req, res) => {
   // Code to add or modify a book review based on ISBN
 });
 This endpoint handles the request to add or modify a book review based on the book's ISBN. It expects the review data in the request body, finds the book by ISBN, and adds or modifies the review property of the book accordingly. In the provided example, it logs the review to the console and sends a success message as the response.
 
 ### Task 9: Delete Book Review:
-javascript
-Copy code
+**javascript code**
 app.delete('/api/books/:isbn/review', (req, res) => {
   // Code to delete a book review based on ISBN
 });
 This endpoint handles the request to delete a book review based on the book's ISBN. It finds the book by ISBN and removes the review property. In the provided example, it logs the review deletion to the console and sends a success message as the response.
 
 ### Task 10: Search Books:
-javascript
-Copy code
+**javascript code**
 app.get('/api/search', (req, res) => {
   // Code to search books based on different criteria
 });
 This endpoint handles the request to search books based on different criteria. It expects query parameters in the request URL to specify the search criteria (e.g., ISBN, author, title, or a general search term). It searches the books database and returns the matched books or an error message if no books are found.
 
 Starting the Server:
-javascript
-Copy code
+**javascript code**
 app.listen(5000, () => {
   console.log('Server started on port 5000');
 });
