@@ -57,27 +57,32 @@ Task 1 is to retrieve the list of books available in the shop. In this task, the
   `res.json(booksWithoutReview);`
 `});`
 
-When a GET request is made to /api/books, the server executes the callback function (req, res) => {...}. In this function, the books array is mapped using the map() met-hod. The callback function provided to map() uses object destructuring to exclude the review property from each book object. The resulting array, booksWithoutReview, contains the book objects without the review property. Finally, the server responds with a JSON object containing the booksWithoutReview array using the res.json() method. By accessing http://localhost:5000/api/books, you will receive a JSON response with the list of books, including the book descriptions provided by the seller, but exclu-ding client reviews.
+When a GET request is made to /api/books, the server executes the callback function (req, res) => {...}. In this function, the books array is mapped using the map() met-hod. The callback function provided to map() uses object destructuring to exclude the review property from each book object. The resulting array, booksWithoutReview, contains the book objects without the review property. Finally, the server responds with a JSON object containing the booksWithoutReview array using the res.json() method. By accessing http.//localhost:5000/api/books, you will receive a JSON response with the list of books, including the book descriptions provided by the seller, but exclu-ding client reviews.
 
 ### Task 2: Get Books Based on ISBN:
 **javascript code**
-app.get('/api/books/:isbn', (req, res) => {
-  // Code to retrieve a specific book based on ISBN
-});
+
+`app.get('/api/books/:isbn', (req, res) => {`
+  `// Code to retrieve a specific book based on ISBN`
+`});`
+
 This endpoint handles the request to get a book based on its ISBN. It retrieves the book from the database by matching the ISBN parameter and returns the book if found, or an error message if not found.
 
 ### Task 3: Get All Books by Author:
+
 **javascript code**
-app.get('/api/books/author/:author', (req, res) => {
-  // Code to retrieve all books written by a specific author
-});
+
+`app.get('/api/books/author/:author', (req, res) => {`
+  `// Code to retrieve all books written by a specific author`
+`});`
 This endpoint handles the request to get all books written by a specific author. It retrieves the books from the database by matching the author parameter (case-insensitive) and returns the list of books or an error message if no books are found.
 
 ### Task 4: Get All Books Based on Title:
+
 **javascript code**
-app.get('/api/books/title/:title', (req, res) => {
-  // Code to retrieve all books with a specific title
-});
+`app.get('/api/books/title/:title', (req, res) => {`
+  `// Code to retrieve all books with a specific title`
+`});`
 This endpoint handles the request to get all books with a specific title. It retrieves the books from the database by matching the title parameter (case-insensitive) and returns the list of books or an error message if no books are found.
 
 ### Task 5: Get Book Review:
