@@ -36,11 +36,15 @@ javascript
 Copy code
 const books = require('./booksdb');
 The booksdb.js file, which contains an array of book objects, is imported. This file serves as the database for book-related information in the project.
+<div style="border: 1px solid #ccc; padding: 10px; display: inline-block;">
+  <img src="https://user-images.githubusercontent.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png" alt="task1" width="300px">
+</div>
 
 ### Task 1: Get the Book List:
 
-[task1](https://user-images.githubusercontent.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png)
-[![task1](https://github-production-user-asset-6210df.s3.amazonaws.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png){: width="75px"}](https://github-production-user-asset-6210df.s3.amazonaws.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png){: width="300px" target="_blank"}
+
+[![task1](https://github-production-user-asset-6210df.s3.amazonaws.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png){: width="50px"}](https://github-production-user-asset-6210df.s3.amazonaws.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png){: width="300px" target="_blank"}
+
 
 **javascript code**
 app.get('/api/books', (req, res) => {
