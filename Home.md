@@ -42,14 +42,18 @@ The booksdb.js file, which contains an array of book objects, is imported. This 
 </div>
 
 ### Task 1: Get the Book List:
+<div style="border: 1px solid #ccc; padding: 10px; display: inline-block;">
+  <img src="https://user-images.githubusercontent.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png" alt="task1" width="300px">
+</div>
+Task 1 is to retrieve the list of books available in the shop. In this task, the endpoint /api/books is set up as a GET request. When this endpoint is accessed, the server will respond with a JSON object containing the list of books. The list includes the book descriptions provided by the seller, and client reviews are not included in the seller descriptions. 
 
+**Javascript code for Task1:** 
 
-**javascript code**
-app.get('/api/books', (req, res) => {
-  // Code to exclude the review property from the response
-  // and return the list of books without the review
-});
-This endpoint handles the request to get the list of available books in the shop. It excludes the review property from each book object and returns the list of books without the review.
+// Task1: Get the book list available in the shop app.get('/api/books', (req, res) => { 
+// Exclude the review property from the response const booksWithoutReview = books.map(({ review, ...rest }) => rest); 
+// Return the list of books without the review property res.json(booksWithoutReview); }); 
+
+When a GET request is made to /api/books, the server executes the callback function (req, res) => {...}. In this function, the books array is mapped using the map() met-hod. The callback function provided to map() uses object destructuring to exclude the review property from each book object. The resulting array, booksWithoutReview, contains the book objects without the review property. Finally, the server responds with a JSON object containing the booksWithoutReview array using the res.json() method. By accessing http://localhost:5000/api/books, you will receive a JSON response with the list of books, including the book descriptions provided by the seller, but exclu-ding client reviews.
 
 ### Task 2: Get Books Based on ISBN:
 **javascript code**
@@ -107,12 +111,30 @@ app.delete('/api/books/:isbn/review', (req, res) => {
 });
 This endpoint handles the request to delete a book review based on the book's ISBN. It finds the book by ISBN and removes the review property. In the provided example, it logs the review deletion to the console and sends a success message as the response.
 
-### Task 10: Search Books:
+### Task 10: Get all books – Using async callback function 
+
+The task programs how an endpoint is defined to retrieve all books from the server with a 1-second delay introduced using setTimeout to simulate an asynchronous operation. After the delay, the complete list of books is sent as a JSON response using the res.json method. The purpose of the task is to demonstrate handling asynchronous operations in Express using callback functions. The provided code snippet accurately represents the implementation of the task. The endpoint "/api/books" is defined with the HTTP GET method using app.get. Inside the route handler function, setTimeout is used to introduce a delay of 1 second (1000 milliseconds) before sending the response. After the delay, the res.json method is called to send the complete books array as a JSON response. The delay introduced by setTimeout simulates an asynchronous operation, as if there was a time-consuming task involved in retrieving the books. The purpose of this task is to demonstrate how to handle asynchronous operations in Express using callback functions. 
+
 **javascript code**
-app.get('/api/search', (req, res) => {
-  // Code to search books based on different criteria
-});
-This endpoint handles the request to search books based on different criteria. It expects query parameters in the request URL to specify the search criteria (e.g., ISBN, author, title, or a general search term). It searches the books database and returns the matched books or an error message if no books are found.
+
+// Task10: Get all books - Using async callback function app.get('/api/books', (req, res) => { 
+// Retrieve all books using async callback function setTimeout(() => { res.json(books); }, 1000); }); 
+
+Explanation: If one wants to test the Task10 code endpoint that retrieves all books with a delay of 1 second, one can use a tool like Postman:
+
+> Open Postman or any other tool that allows one to make HTTP requests.
+
+> Create a new request by selecting the appropriate options in the tool's interface.
+
+> Set the HTTP method of the request to GET.
+
+> Enter the request URL as http://localhost:5000/api/books, assuming the server is running locally on port 5000. If the server is running on a different port or host, adjust the URL accordingly.
+
+> Send the request by clicking the "Send" button or using the corresponding command in the tool.
+
+> The tool will initiate the GET request to the server.
+
+The server, upon receiving the request, will start executing the corresponding route handler function for the /api/books endpoint.
 
 Starting the Server:
 **javascript code**
