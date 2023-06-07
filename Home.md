@@ -17,21 +17,21 @@ Overall, the Coursera Books Project showcases the capabilities of Node.js, Expre
 
 Let's explore and explain the different sections and functionalities of this file:
 
-Importing Dependencies:
-javascript code
-const express = require('express');
-const bodyParser = require('body-parser');
+_**Importing Dependencies:**_
+__javascript code__
+`const express = require('express');`
+`const bodyParser = require('body-parser');`
 The project relies on the Express.js framework for building the server, and the body-parser middleware for parsing JSON data. These dependencies are imported at the beginning of the file.
 
-Creating the Express Application:
-javascript code
+**Creating the Express Application:**
+**javascript code**
 `const app = express();`
 `app.use(bodyParser.json());`
 An instance of the Express application is created, and the bodyParser.json() middleware is used to parse incoming JSON data.
 
-Importing the Book Database:
+**Importing the Book Database:**
 **javascript code**
-const books = require('./booksdb');
+`const books = require('./booksdb');`
 The booksdb.js file, which contains an array of book objects, is imported. This file serves as the database for book-related information in the project.
 
 
@@ -47,7 +47,6 @@ Task 1 is to retrieve the list of books available in the shop. In this task, the
 
 
 **Javascript code for Task1:** 
-
 `// Task1: Get the book list available in the shop`
 `app.get('/api/books', (req, res) => {`
   `// Exclude the review property from the response`
@@ -61,7 +60,6 @@ When a GET request is made to /api/books, the server executes the callback funct
 
 ### Task 2: Get Books Based on ISBN:
 **javascript code**
-
 `app.get('/api/books/:isbn', (req, res) => {`
   `// Code to retrieve a specific book based on ISBN`
 `});`
@@ -80,44 +78,44 @@ This endpoint handles the request to get all books written by a specific author.
 ### Task 4: Get All Books Based on Title:
 
 **javascript code**
-`app.get('/api/books/title/:title', (req, res) => {`
-  `// Code to retrieve all books with a specific title`
-`});`
+``app.get('/api/books/title/:title', (req, res) => {``
+  ``// Code to retrieve all books with a specific title``
+``});``
 This endpoint handles the request to get all books with a specific title. It retrieves the books from the database by matching the title parameter (case-insensitive) and returns the list of books or an error message if no books are found.
 
 ### Task 5: Get Book Review:
 **javascript code**
-app.get('/api/books/:isbn/review', (req, res) => {
-  // Code to retrieve the review of a specific book based on ISBN
-});
+`app.get('/api/books/:isbn/review', (req, res) => {`
+  `// Code to retrieve the review of a specific book based on ISBN`
+`});`
 This endpoint handles the request to get the review of a specific book based on its ISBN. It retrieves the book from the database by matching the ISBN parameter and returns the review if found, or an error message if not found.
 
 ### Task 6: Register New User:
 **javascript code**
-app.post("/api/users/register", (req, res) => {
-  // Code to register a new user
-});
+`app.post("/api/users/register", (req, res) => {`
+  `// Code to register a new user`
+`});`
 This endpoint handles the request to register a new user. It expects the email and password in the request body and saves the user information. In the example provided, it logs the user details to the console and sends a success message as the response.
 
 ### Task 7: User Login:
 **javascript code**
-app.get("/api/users/login", (req, res) => {
-  // Code to perform user login
-});
+`app.get("/api/users/login", (req, res) => {`
+  `// Code to perform user login`
+`});`
 This endpoint handles the request for user login. It expects the email and password in the request body, checks the provided credentials against the registered users' information, and sends a success message or an error message as the response.
 
 ### Task 8: Add or Modify Book Review:
 **javascript code**
-app.post('/api/books/:isbn/review', (req, res) => {
-  // Code to add or modify a book review based on ISBN
-});
+`app.post('/api/books/:isbn/review', (req, res) => {`
+  `// Code to add or modify a book review based on ISBN`
+`});`
 This endpoint handles the request to add or modify a book review based on the book's ISBN. It expects the review data in the request body, finds the book by ISBN, and adds or modifies the review property of the book accordingly. In the provided example, it logs the review to the console and sends a success message as the response.
 
 ### Task 9: Delete Book Review:
 **javascript code**
-app.delete('/api/books/:isbn/review', (req, res) => {
-  // Code to delete a book review based on ISBN
-});
+`app.delete('/api/books/:isbn/review', (req, res) => {`
+  `// Code to delete a book review based on ISBN`
+`});`
 This endpoint handles the request to delete a book review based on the book's ISBN. It finds the book by ISBN and removes the review property. In the provided example, it logs the review deletion to the console and sends a success message as the response.
 
 ### Task 10: Get all books – Using async callback function 
@@ -125,9 +123,8 @@ This endpoint handles the request to delete a book review based on the book's IS
 The task programs how an endpoint is defined to retrieve all books from the server with a 1-second delay introduced using setTimeout to simulate an asynchronous operation. After the delay, the complete list of books is sent as a JSON response using the res.json method. The purpose of the task is to demonstrate handling asynchronous operations in Express using callback functions. The provided code snippet accurately represents the implementation of the task. The endpoint "/api/books" is defined with the HTTP GET method using app.get. Inside the route handler function, setTimeout is used to introduce a delay of 1 second (1000 milliseconds) before sending the response. After the delay, the res.json method is called to send the complete books array as a JSON response. The delay introduced by setTimeout simulates an asynchronous operation, as if there was a time-consuming task involved in retrieving the books. The purpose of this task is to demonstrate how to handle asynchronous operations in Express using callback functions. 
 
 **javascript code**
-
-// Task10: Get all books - Using async callback function app.get('/api/books', (req, res) => { 
-// Retrieve all books using async callback function setTimeout(() => { res.json(books); }, 1000); }); 
+`// Task10: Get all books - Using async callback function app.get('/api/books', (req, res) => { `
+`// Retrieve all books using async callback function setTimeout(() => { res.json(books); }, 1000); }); `
 
 The GET request to retrieve all books with a delay of 1 second will be initiated by the tool.
 
@@ -147,9 +144,9 @@ The server, upon receiving the request, will start executing the corresponding r
 
 Starting the Server:
 **javascript code**
-app.listen(5000, () => {
-  console.log('Server started on port 5000');
-});
+`app.listen(5000, () => {`
+  `console.log('Server started on port 5000');`
+`});`
 Finally, the server is started on port 5000, and a message is logged to the console indicating that the server is running.
 
 These are the main sections and functionalities of the index.js file in the Coursera Books Project. It serves as the central controller for handling HTTP requests, interacting with the book and user databases, and providing appropriate responses to the client.
