@@ -120,19 +120,19 @@ The task programs how an endpoint is defined to retrieve all books from the serv
 // Task10: Get all books - Using async callback function app.get('/api/books', (req, res) => { 
 // Retrieve all books using async callback function setTimeout(() => { res.json(books); }, 1000); }); 
 
-Explanation: If one wants to test the Task10 code endpoint that retrieves all books with a delay of 1 second, one can use a tool like Postman:
+The GET request to retrieve all books with a delay of 1 second will be initiated by the tool.
 
-> Open Postman or any other tool that allows one to make HTTP requests.
+Postman or any other tool that allows HTTP requests can be opened.
 
-> Create a new request by selecting the appropriate options in the tool's interface.
+A new request can be created by selecting the appropriate options in the tool's interface.
 
-> Set the HTTP method of the request to GET.
+The HTTP method of the request should be set to GET.
 
-> Enter the request URL as http://localhost:5000/api/books, assuming the server is running locally on port 5000. If the server is running on a different port or host, adjust the URL accordingly.
+The request URL should be entered as http://localhost:5000/api/books, assuming the server is running locally on port 5000. If the server is running on a different port or host, the URL should be adjusted accordingly.
 
-> Send the request by clicking the "Send" button or using the corresponding command in the tool.
+The request can be sent by clicking the "Send" button or using the corresponding command in the tool.
 
-> The tool will initiate the GET request to the server.
+The GET request to the server will be initiated by the tool.
 
 The server, upon receiving the request, will start executing the corresponding route handler function for the /api/books endpoint.
 
