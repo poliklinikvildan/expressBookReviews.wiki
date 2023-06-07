@@ -24,15 +24,13 @@ const bodyParser = require('body-parser');
 The project relies on the Express.js framework for building the server, and the body-parser middleware for parsing JSON data. These dependencies are imported at the beginning of the file.
 
 Creating the Express Application:
-javascript
-Copy code
-const app = express();
-app.use(bodyParser.json());
+javascript code
+`const app = express();`
+`app.use(bodyParser.json());`
 An instance of the Express application is created, and the bodyParser.json() middleware is used to parse incoming JSON data.
 
 Importing the Book Database:
-javascript
-Copy code
+**javascript code**
 const books = require('./booksdb');
 The booksdb.js file, which contains an array of book objects, is imported. This file serves as the database for book-related information in the project.
 
@@ -49,9 +47,9 @@ Task 1 is to retrieve the list of books available in the shop. In this task, the
 
 
 **Javascript code for Task1:** 
-// Task1: Get the book list available in the shop app.get('/api/books', (req, res) => { 
-// Exclude the review property from the response const booksWithoutReview = books.map(({ review, ...rest }) => rest); 
-// Return the list of books without the review property res.json(booksWithoutReview); }); 
+`// Task1: Get the book list available in the shop app.get('/api/books', (req, res) => { `
+`// Exclude the review property from the response const booksWithoutReview = books.map(({ review, ...rest }) => rest); `
+`// Return the list of books without the review property res.json(booksWithoutReview); }); `
 
 When a GET request is made to /api/books, the server executes the callback function (req, res) => {...}. In this function, the books array is mapped using the map() met-hod. The callback function provided to map() uses object destructuring to exclude the review property from each book object. The resulting array, booksWithoutReview, contains the book objects without the review property. Finally, the server responds with a JSON object containing the booksWithoutReview array using the res.json() method. By accessing http://localhost:5000/api/books, you will receive a JSON response with the list of books, including the book descriptions provided by the seller, but exclu-ding client reviews.
 
@@ -128,7 +126,7 @@ A new request can be created by selecting the appropriate options in the tool's 
 
 The HTTP method of the request should be set to GET.
 
-The request URL should be entered as http://localhost:5000/api/books, assuming the server is running locally on port 5000. If the server is running on a different port or host, the URL should be adjusted accordingly.
+The request URL should be entered as 'http://localhost:5000/api/books', assuming the server is running locally on port 5000. If the server is running on a different port or host, the URL should be adjusted accordingly.
 
 The request can be sent by clicking the "Send" button or using the corresponding command in the tool.
 
