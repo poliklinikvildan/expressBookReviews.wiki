@@ -39,7 +39,7 @@ The booksdb.js file, which contains an array of book objects, is imported. This 
 
 ### Task 1: Get the Book List:
 
-![1-getallbooks](https://github.com/poliklinikvildan/expressBookReviews/assets/134360221/0b47aee1-47a7-4613-8083-c6caffb946f3)
+[task1](https://user-images.githubusercontent.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png)
 **javascript code**
 app.get('/api/books', (req, res) => {
   // Code to exclude the review property from the response
