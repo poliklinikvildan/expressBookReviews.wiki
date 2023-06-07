@@ -127,11 +127,11 @@ The task programs how an endpoint is defined to retrieve all books from the serv
 
 **The GET request to retrieve all books with a delay of 1 second will be initiated by the tool.**
 _Postman or any other tool that allows HTTP requests can be opened._
-A new request can be created by selecting the appropriate options in the tool's interface.
-The HTTP method of the request should be set to GET.
-The request URL should be entered as 'http.//localhost:5000/api/books', assuming the server is running locally on port 5000. If the server is running on a different port or host, the URL should be adjusted accordingly.
-The request can be sent by clicking the "Send" button or using the corresponding command in the tool.
-The GET request to the server will be initiated by the tool.
+> A new request can be created by selecting the appropriate options in the tool's interface.
+> The HTTP method of the request should be set to GET.
+> The request URL should be entered as 'http.//localhost:5000/api/books', assuming the server is running locally on port 5000. If the server is running on a different port or host, the URL should be adjusted accordingly.
+> The request can be sent by clicking the "Send" button or using the corresponding command in the tool.
+> The GET request to the server will be initiated by the tool.
 
 The server, upon receiving the request, will start executing the corresponding route handler function for the /api/books endpoint.
 
