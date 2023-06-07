@@ -59,7 +59,7 @@ Task 1 is to retrieve the list of books available in the shop. In this task, the
 When a GET request is made to /api/books, the server executes the callback function (req, res) => {...}. In this function, the books array is mapped using the map() met-hod. The callback function provided to map() uses object destructuring to exclude the review property from each book object. The resulting array, booksWithoutReview, contains the book objects without the review property. Finally, the server responds with a JSON object containing the booksWithoutReview array using the res.json() method. By accessing http.//localhost:5000/api/books, you will receive a JSON response with the list of books, including the book descriptions provided by the seller, but exclu-ding client reviews.
 
 ### Task 2: Get Books Based on ISBN:
-**javascript code**
+**javascript code** 
 `app.get('/api/books/:isbn', (req, res) => {`
   `// Code to retrieve a specific book based on ISBN`
 `});`
@@ -68,8 +68,7 @@ This endpoint handles the request to get a book based on its ISBN. It retrieves 
 
 ### Task 3: Get All Books by Author:
 
-**javascript code**
-
+**javascript code** 
 `app.get('/api/books/author/:author', (req, res) => {`
   `// Code to retrieve all books written by a specific author`
 `});`
@@ -118,7 +117,7 @@ This endpoint handles the request to add or modify a book review based on the bo
 `});`
 This endpoint handles the request to delete a book review based on the book's ISBN. It finds the book by ISBN and removes the review property. In the provided example, it logs the review deletion to the console and sends a success message as the response.
 
-### Task 10: Get all books – Using async callback function 
+### Task 10: Get all books – **Using async callback function **
 
 The task programs how an endpoint is defined to retrieve all books from the server with a 1-second delay introduced using setTimeout to simulate an asynchronous operation. After the delay, the complete list of books is sent as a JSON response using the res.json method. The purpose of the task is to demonstrate handling asynchronous operations in Express using callback functions. The provided code snippet accurately represents the implementation of the task. The endpoint "/api/books" is defined with the HTTP GET method using app.get. Inside the route handler function, setTimeout is used to introduce a delay of 1 second (1000 milliseconds) before sending the response. After the delay, the res.json method is called to send the complete books array as a JSON response. The delay introduced by setTimeout simulates an asynchronous operation, as if there was a time-consuming task involved in retrieving the books. The purpose of this task is to demonstrate how to handle asynchronous operations in Express using callback functions. 
 
@@ -126,18 +125,12 @@ The task programs how an endpoint is defined to retrieve all books from the serv
 `// Task10: Get all books - Using async callback function app.get('/api/books', (req, res) => { `
 `// Retrieve all books using async callback function setTimeout(() => { res.json(books); }, 1000); }); `
 
-The GET request to retrieve all books with a delay of 1 second will be initiated by the tool.
-
-Postman or any other tool that allows HTTP requests can be opened.
-
+**The GET request to retrieve all books with a delay of 1 second will be initiated by the tool.**
+_Postman or any other tool that allows HTTP requests can be opened._
 A new request can be created by selecting the appropriate options in the tool's interface.
-
 The HTTP method of the request should be set to GET.
-
 The request URL should be entered as 'http.//localhost:5000/api/books', assuming the server is running locally on port 5000. If the server is running on a different port or host, the URL should be adjusted accordingly.
-
 The request can be sent by clicking the "Send" button or using the corresponding command in the tool.
-
 The GET request to the server will be initiated by the tool.
 
 The server, upon receiving the request, will start executing the corresponding route handler function for the /api/books endpoint.
