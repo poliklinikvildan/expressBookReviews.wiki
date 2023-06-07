@@ -1,4 +1,4 @@
-Welcome to the expressBookReviews wiki!
+**Welcome to the expressBookReviews wiki!**
 
 # The Coursera Books Project 
 is a web application built using Node.js and Express.js. It allows users to browse, search, and manage a collection of books. The main file, index.js, serves as the backbone of the application, handling incoming requests, routing them to the appropriate endpoints, and executing the corresponding actions.
@@ -18,8 +18,7 @@ Overall, the Coursera Books Project showcases the capabilities of Node.js, Expre
 Let's explore and explain the different sections and functionalities of this file:
 
 Importing Dependencies:
-javascript
-Copy code
+javascript code
 const express = require('express');
 const bodyParser = require('body-parser');
 The project relies on the Express.js framework for building the server, and the body-parser middleware for parsing JSON data. These dependencies are imported at the beginning of the file.
@@ -36,6 +35,8 @@ javascript
 Copy code
 const books = require('./booksdb');
 The booksdb.js file, which contains an array of book objects, is imported. This file serves as the database for book-related information in the project.
+
+
 <div style="border: 1px solid #ccc; padding: 10px; display: inline-block;">
   <img src="https://user-images.githubusercontent.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png" alt="task1" width="300px">
 </div>
