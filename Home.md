@@ -49,7 +49,6 @@ Task 1 is to retrieve the list of books available in the shop. In this task, the
 
 
 **Javascript code for Task1:** 
-
 // Task1: Get the book list available in the shop app.get('/api/books', (req, res) => { 
 // Exclude the review property from the response const booksWithoutReview = books.map(({ review, ...rest }) => rest); 
 // Return the list of books without the review property res.json(booksWithoutReview); }); 
