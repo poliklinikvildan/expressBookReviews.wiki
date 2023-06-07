@@ -40,6 +40,7 @@ The booksdb.js file, which contains an array of book objects, is imported. This 
 
 
 ### Task 1: Get the Book List:
+
 <div style="border: 1px solid #ccc; padding: 10px; display: inline-block;">
   <img src="https://user-images.githubusercontent.com/134360221/244002023-0b47aee1-47a7-4613-8083-c6caffb946f3.png" alt="task1" width="300px">
 </div>
